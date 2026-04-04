@@ -10,9 +10,9 @@ final readonly class OrderRepository
     {
         // Fake implementation for demonstration purposes
         return match ($id) {
-            1 => new Order(10000),
+            1 => new Order(2000),
             2 => new Order(5000),
-            3 => new Order(2000),
+            3 => new Order(5000),
             4 => new Order(3000),
             default => throw new \InvalidArgumentException("Order with ID $id not found."),
         };

@@ -15,10 +15,10 @@ final readonly class ItemRepository
         return match ($orderId) {
             1 => [
                 new Item(requiresCoolShipping: true, largeSize: false),
-                new Item(requiresCoolShipping: false, largeSize: true),
             ],
             2 => [
                 new Item(requiresCoolShipping: false, largeSize: false),
+                new Item(requiresCoolShipping: false, largeSize: true),
             ],
             3 => [
                 new Item(requiresCoolShipping: false, largeSize: true),

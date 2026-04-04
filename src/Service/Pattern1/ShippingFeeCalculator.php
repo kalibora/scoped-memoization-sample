@@ -12,65 +12,59 @@ use App\Repository\OrderRepository;
 final readonly class ShippingFeeCalculator
 {
     public function __construct(
-        private CustomerRepository $customerRepository,
         private AddressRepository $addressRepository,
         private OrderRepository $orderRepository,
         private ItemRepository $itemRepository,
+        private CustomerRepository $customerRepository,
     ) {
     }
 
     public function calculate(int $orderId, int $customerId): ShippingFee
     {
+        // --- 1. 冷凍商品かつ離島 → 配送不可 ---
+        $items = $this->itemRepository->findByOrderId($orderId);
         $address = $this->addressRepository->findShippingAddressByOrderId($orderId);
-        if ($address->remoteIsland) {
-            return ShippingFee::unavailable('離島配送不可');
+
+        $hasFrozenItem = false;
+        foreach ($items as $item) {
+            if ($item->requiresCoolShipping) {
+                $hasFrozenItem = true;
+                break;
+            }
         }
 
+        if ($hasFrozenItem && $address->remoteIsland) {
+            return ShippingFee::unavailable('離島には冷凍商品を配送できません');
+        }
+
+        // --- 2. 大型商品かつ離島 → 配送不可 ---
+        $hasLargeItem = false;
+        foreach ($items as $item) {
+            if ($item->largeSize) {
+                $hasLargeItem = true;
+                break;
+            }
+        }
+
+        if ($hasLargeItem && $address->remoteIsland) {
+            return ShippingFee::unavailable('離島には大型商品を配送できません');
+        }
+
+        // --- 3. 5,000円以上 → 送料無料 ---
         $order = $this->orderRepository->findById($orderId);
+
         if ($order->totalAmount >= 5000) {
             return ShippingFee::free('5,000円以上で送料無料');
         }
 
+        // --- 4. プレミアム会員 → 送料無料 ---
         $customer = $this->customerRepository->findById($customerId);
+
         if (MembershipRank::Premium === $customer->rank) {
-            $items = $this->itemRepository->findByOrderId($orderId);
-
-            $hasCoolItem = false;
-            foreach ($items as $item) {
-                if ($item->requiresCoolShipping) {
-                    $hasCoolItem = true;
-                    break;
-                }
-            }
-
-            if ($hasCoolItem) {
-                return ShippingFee::fee(150, 'プレミアム会員のクール便手数料半額');
-            }
-
             return ShippingFee::free('プレミアム会員は送料無料');
         }
 
-        $items = $this->itemRepository->findByOrderId($orderId);
-
-        $fee = 500;
-        $reason = '通常送料';
-
-        foreach ($items as $item) {
-            if ($item->requiresCoolShipping) {
-                $fee += 300;
-                $reason = '通常送料 + クール便手数料';
-                break;
-            }
-        }
-
-        foreach ($items as $item) {
-            if ($item->largeSize) {
-                $fee += 400;
-                $reason .= ' + 大型商品追加送料';
-                break;
-            }
-        }
-
-        return ShippingFee::fee($fee, $reason);
+        // --- 5. 通常送料 ---
+        return ShippingFee::fee(500, '通常送料');
     }
 }

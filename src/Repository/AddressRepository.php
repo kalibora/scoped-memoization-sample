@@ -10,9 +10,9 @@ final readonly class AddressRepository
     {
         // Fake implementation for demonstration purposes
         return match ($orderId) {
-            1 => new Address('Tokyo', false),
+            1 => new Address('Okinawa', true),
             2 => new Address('Okinawa', true),
-            3 => new Address('Osaka', false),
+            3 => new Address('Tokyo', false),
             4 => new Address('Osaka', false),
             default => throw new \InvalidArgumentException("Order with ID $orderId not found."),
         };
