@@ -39,7 +39,7 @@ final readonly class FrozenItemToRemoteIslandRule implements ShippingRuleInterfa
         }
 
         if ($hasFrozenItem && $address->remoteIsland) {
-            return ShippingFee::unavailable('離島には冷凍商品を配送できません');
+            return ShippingFee::unavailable('Frozen items cannot be shipped to remote islands.');
         }
 
         return null;

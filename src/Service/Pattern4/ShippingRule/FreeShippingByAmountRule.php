@@ -24,7 +24,7 @@ final readonly class FreeShippingByAmountRule implements ShippingRuleInterface
         assert($order instanceof Order);
 
         if ($order->totalAmount >= 5000) {
-            return ShippingFee::free('5,000円以上で送料無料');
+            return ShippingFee::free('Free shipping for orders of 5,000 yen or more.');
         }
 
         return null;

@@ -12,7 +12,7 @@ final readonly class FreeShippingForPremiumMemberRule implements ShippingRuleInt
     public function resolve(ShippingContext $context): ?ShippingFee
     {
         if (MembershipRank::Premium === $context->customer->rank) {
-            return ShippingFee::free('プレミアム会員は送料無料');
+            return ShippingFee::free('Premium members get free shipping.');
         }
 
         return null;

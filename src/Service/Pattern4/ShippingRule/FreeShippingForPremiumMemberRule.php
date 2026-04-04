@@ -25,7 +25,7 @@ final readonly class FreeShippingForPremiumMemberRule implements ShippingRuleInt
         assert($customer instanceof Customer);
 
         if (MembershipRank::Premium === $customer->rank) {
-            return ShippingFee::free('プレミアム会員は送料無料');
+            return ShippingFee::free('Premium members get free shipping.');
         }
 
         return null;

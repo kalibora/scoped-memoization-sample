@@ -21,7 +21,7 @@ final readonly class ShippingFeeCalculator
 
     public function calculate(int $orderId, int $customerId): ShippingFee
     {
-        // --- 1. 冷凍商品かつ離島 → 配送不可 ---
+        // --- 1. Frozen items to remote islands -> unavailable ---
         $items = $this->itemRepository->findByOrderId($orderId);
         $address = $this->addressRepository->findShippingAddressByOrderId($orderId);
 
@@ -34,10 +34,10 @@ final readonly class ShippingFeeCalculator
         }
 
         if ($hasFrozenItem && $address->remoteIsland) {
-            return ShippingFee::unavailable('離島には冷凍商品を配送できません');
+            return ShippingFee::unavailable('Frozen items cannot be shipped to remote islands.');
         }
 
-        // --- 2. 大型商品かつ離島 → 配送不可 ---
+        // --- 2. Large items to remote islands -> unavailable ---
         $hasLargeItem = false;
         foreach ($items as $item) {
             if ($item->largeSize) {
@@ -47,24 +47,24 @@ final readonly class ShippingFeeCalculator
         }
 
         if ($hasLargeItem && $address->remoteIsland) {
-            return ShippingFee::unavailable('離島には大型商品を配送できません');
+            return ShippingFee::unavailable('Large items cannot be shipped to remote islands.');
         }
 
-        // --- 3. 5,000円以上 → 送料無料 ---
+        // --- 3. Orders of 5,000 yen or more -> free shipping ---
         $order = $this->orderRepository->findById($orderId);
 
         if ($order->totalAmount >= 5000) {
-            return ShippingFee::free('5,000円以上で送料無料');
+            return ShippingFee::free('Free shipping for orders of 5,000 yen or more.');
         }
 
-        // --- 4. プレミアム会員 → 送料無料 ---
+        // --- 4. Premium members -> free shipping ---
         $customer = $this->customerRepository->findById($customerId);
 
         if (MembershipRank::Premium === $customer->rank) {
-            return ShippingFee::free('プレミアム会員は送料無料');
+            return ShippingFee::free('Premium members get free shipping.');
         }
 
-        // --- 5. 通常送料 ---
-        return ShippingFee::fee(500, '通常送料');
+        // --- 5. Standard shipping fee ---
+        return ShippingFee::fee(500, 'Standard shipping fee');
     }
 }

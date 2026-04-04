@@ -24,6 +24,6 @@ final readonly class ShippingFeeCalculator
             }
         }
 
-        throw new \LogicException('送料ルールが見つかりません。');
+        throw new \LogicException('No shipping rule matched.');
     }
 }

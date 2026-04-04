@@ -9,6 +9,6 @@ final readonly class DefaultShippingRule implements ShippingRuleInterface
 {
     public function resolve(int $orderId, int $customerId): ShippingFee
     {
-        return ShippingFee::fee(500, '通常送料');
+        return ShippingFee::fee(500, 'Standard shipping fee');
     }
 }

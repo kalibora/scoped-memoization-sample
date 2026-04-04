@@ -1,12 +1,12 @@
 # Scoped Memoization Sample
 
-## 送料の仕様
+## Shipping Rules
 
-1.	冷凍商品かつ離島なら配送不可
-2.	大型商品かつ離島なら配送不可
-3.	合計5,000円以上なら送料無料
-4.	プレミアム会員なら送料無料
-5.	それ以外は通常送料
+1. Frozen items cannot be shipped to remote islands.
+2. Large items cannot be shipped to remote islands.
+3. Orders totaling 5,000 yen or more qualify for free shipping.
+4. Premium members qualify for free shipping.
+5. Otherwise, the standard shipping fee applies.
 
 ## Usage
 
@@ -14,7 +14,7 @@
 $ composer install
 ```
 
-下記のコマンドで実行、引数は order-id, customer-id
+Run the following command with `order-id` and `customer-id` as arguments:
 ```
 $ ./bin/run.php 1 1
 ```

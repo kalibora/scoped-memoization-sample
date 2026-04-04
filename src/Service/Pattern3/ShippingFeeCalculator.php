@@ -24,7 +24,7 @@ final readonly class ShippingFeeCalculator
 
     public function calculate(int $orderId, int $customerId): ShippingFee
     {
-        // 最初に必要なデータを全部ロード
+        // Load all required data up front.
         $context = new ShippingContext(
             customer: $this->customerRepository->findById($customerId),
             address: $this->addressRepository->findShippingAddressByOrderId($orderId),
@@ -40,6 +40,6 @@ final readonly class ShippingFeeCalculator
             }
         }
 
-        throw new \LogicException('送料ルールが見つかりません。');
+        throw new \LogicException('No shipping rule matched.');
     }
 }

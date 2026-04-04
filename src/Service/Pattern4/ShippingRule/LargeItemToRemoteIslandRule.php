@@ -41,7 +41,7 @@ final readonly class LargeItemToRemoteIslandRule implements ShippingRuleInterfac
         }
 
         if ($hasLargeItem && $address->remoteIsland) {
-            return ShippingFee::unavailable('離島には大型商品を配送できません');
+            return ShippingFee::unavailable('Large items cannot be shipped to remote islands.');
         }
 
         return null;
