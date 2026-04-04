@@ -1,5 +1,9 @@
 # Scoped Memoization Sample
 
+A sample implementation of the “Scoped Memoization” concept, where only the necessary data is resolved once and shared within an evaluation scope.
+
+See: https://zenn.dev/kalibora/articles/7621eb6a2638d0?locale=en
+
 ## Shipping Rules
 
 1. Frozen items cannot be shipped to remote islands.
